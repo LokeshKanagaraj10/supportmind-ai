@@ -1,0 +1,20 @@
+# SupportMind conventions
+
+## Backend (Spring Boot, Java 21, Maven)
+- Layers: controller -> service -> repository. Controllers contain no business logic.
+- Use Java records for request/response DTOs. Never return JPA entities from controllers.
+- Validate input with jakarta.validation annotations and @Valid.
+- Constructor injection only. No field @Autowired.
+- Throw domain exceptions (e.g. TicketNotFoundException); map them in GlobalExceptionHandler.
+- No Lombok. Keep methods small. Comment only the "why", not the "what".
+- Every new endpoint needs service tests and controller tests, including invalid input and missing IDs.
+- Never hardcode secrets. Read them from environment variables.
+
+## Frontend (React + Vite + Tailwind)
+- Function components and hooks only.
+- API calls live in src/api/, never inside components.
+- Handle loading and error states for every request.
+
+## Working style
+- Propose a plan first and wait for approval. Build one slice at a time.
+- Explain any non-obvious code you generate.
